@@ -18,7 +18,7 @@ public class Music.NowPlayingView : Gtk.Box {
         var title_label = new Gtk.Label (_("Music")) {
             ellipsize = Pango.EllipsizeMode.MIDDLE
         };
-        title_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+        title_label.add_css_class ("title-3");
 
         var artist_label = new Gtk.Label (_("Not playing")) {
             ellipsize = Pango.EllipsizeMode.MIDDLE

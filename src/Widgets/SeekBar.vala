@@ -72,7 +72,7 @@ public class Music.SeekBar : Gtk.Box {
             hexpand = true
         };
         scale.add_controller (scale_event_controller);
-        scale.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        scale.add_css_class ("accent");
 
         spacing = 6;
         add_css_class ("seek-bar");

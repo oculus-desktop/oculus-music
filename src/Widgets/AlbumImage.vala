@@ -13,8 +13,8 @@ public class Music.AlbumImage : Gtk.Grid {
     construct {
         image = new Gtk.Image ();
 
-        add_css_class (Granite.STYLE_CLASS_CARD);
-        add_css_class (Granite.STYLE_CLASS_ROUNDED);
+        add_css_class ("card");
+        add_css_class ("rounded");
         overflow = Gtk.Overflow.HIDDEN;
         attach (image, 0, 0);
     }

@@ -67,8 +67,8 @@ public class Music.TrackRow : Granite.Bin {
             hexpand = true,
             xalign = 0
         };
-        artist_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-        artist_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        artist_label.add_css_class ("dim-label");
+        artist_label.add_css_class ("small-label");
 
         var grid = new Gtk.Grid () {
             column_spacing = 12,
