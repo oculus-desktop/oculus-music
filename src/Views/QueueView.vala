@@ -41,7 +41,7 @@ public class Music.QueueView : Granite.Bin {
             show_title_buttons = false,
             title_widget = search_revealer
         };
-        queue_header.add_css_class (Granite.STYLE_CLASS_DEFAULT_DECORATION);
+        queue_header.add_css_class ("default-decoration");
         queue_header.pack_start (start_window_controls);
         queue_header.pack_end (shuffle_button);
         queue_header.pack_end (repeat_button);
@@ -87,7 +87,7 @@ public class Music.QueueView : Granite.Bin {
             child = add_button_box,
             action_name = MainWindow.ACTION_PREFIX + MainWindow.ACTION_OPEN
         };
-        add_button.add_css_class (Granite.STYLE_CLASS_FLAT);
+        add_button.add_css_class ("flat");
 
         add_button_label.mnemonic_widget = add_button;
 
@@ -101,7 +101,7 @@ public class Music.QueueView : Granite.Bin {
             child = clear_button_box,
             action_name = Application.ACTION_PREFIX + Application.ACTION_CLEAR_QUEUE
         };
-        clear_button.add_css_class (Granite.STYLE_CLASS_FLAT);
+        clear_button.add_css_class ("flat");
 
         clear_button_label.mnemonic_widget = clear_button;
 
@@ -114,7 +114,7 @@ public class Music.QueueView : Granite.Bin {
             content = queue_stack
         };
         queue.add_controller (drop_target);
-        queue.add_css_class (Granite.STYLE_CLASS_VIEW);
+        queue.add_css_class ("view");
         queue.add_top_bar (queue_header);
         queue.add_bottom_bar (queue_action_bar);
 
@@ -226,7 +226,7 @@ public class Music.QueueView : Granite.Bin {
     private void update_repeat_button () {
         switch (settings.get_string ("repeat-mode")) {
             case "disabled":
-                repeat_button.icon_name = "media-playlist-repeat-disabled-symbolic";
+                repeat_button.icon_name = "media-playlist-no-repeat-symbolic";
                 repeat_button.tooltip_text = _("Repeat None");
                 break;
             case "all":

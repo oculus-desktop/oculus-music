@@ -38,7 +38,7 @@ public class Music.TrackRow : Granite.Bin {
     private Gtk.Label artist_label;
     private Gtk.Label title_label;
     private Gtk.Spinner play_icon;
-    private Gtk.Image image;
+    private Music.AlbumImage album_image;
 
     static construct {
         playback_manager = PlaybackManager.get_default ();
@@ -48,10 +48,9 @@ public class Music.TrackRow : Granite.Bin {
         play_icon = new Gtk.Spinner ();
         play_icon.add_css_class ("play-indicator");
 
-        image = new Gtk.Image () {
-            pixel_size = 32
-        };
-        var album_image = new Music.AlbumImage (image);
+        album_image = new Music.AlbumImage ();
+        album_image.image.height_request = 32;
+        album_image.image.width_request = 32;
 
         var aspect_frame = new Gtk.AspectFrame (0.5f, 0.5f, 1, false) {
             child = album_image
@@ -68,8 +67,8 @@ public class Music.TrackRow : Granite.Bin {
             hexpand = true,
             xalign = 0
         };
-        artist_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-        artist_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        artist_label.add_css_class ("dim-label");
+        artist_label.add_css_class ("small-label");
 
         var grid = new Gtk.Grid () {
             column_spacing = 12,
@@ -165,6 +164,6 @@ public class Music.TrackRow : Granite.Bin {
     }
 
     private void update_cover_art () {
-        image.paintable = _audio_object.texture;
+        album_image.image.paintable = _audio_object.texture;
     }
 }

@@ -4,19 +4,17 @@
  */
 
 public class Music.AlbumImage : Gtk.Grid {
-    public Gtk.Widget image { get; construct; }
+    public Gtk.Image image;
 
     class construct {
         set_css_name ("album");
     }
 
-    public AlbumImage (Gtk.Widget image) {
-        Object (image: image);
-    }
-
     construct {
-        add_css_class (Granite.STYLE_CLASS_CARD);
-        add_css_class (Granite.STYLE_CLASS_ROUNDED);
+        image = new Gtk.Image ();
+
+        add_css_class ("card");
+        add_css_class ("rounded");
         overflow = Gtk.Overflow.HIDDEN;
         attach (image, 0, 0);
     }

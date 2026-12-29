@@ -18,8 +18,8 @@ public class Music.MainWindow : Gtk.ApplicationWindow {
             show_title_buttons = false,
             title_widget = new Gtk.Label ("")
         };
-        end_header.add_css_class (Granite.STYLE_CLASS_FLAT);
-        end_header.add_css_class (Granite.STYLE_CLASS_DEFAULT_DECORATION);
+        end_header.add_css_class ("flat");
+        end_header.add_css_class ("default-decoration");
         end_header.pack_end (end_window_controls);
 
         var now_playing_view = new NowPlayingView () {
