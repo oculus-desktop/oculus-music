@@ -52,7 +52,6 @@ public class Music.Application : Gtk.Application {
 
         gtk_settings.gtk_icon_theme_name = "elementary";
         gtk_settings.gtk_theme_name = "io.elementary.stylesheet.orange";
-        });
     }
 
     protected override void activate () {
